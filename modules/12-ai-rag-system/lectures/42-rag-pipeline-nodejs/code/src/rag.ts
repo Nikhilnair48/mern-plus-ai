@@ -61,9 +61,18 @@ export function buildContext(hits: Hit[], maxChars = 7000): { text: string; incl
   // throw new Error('TODO 3: complete buildContext in src/rag.ts');
 }
 
-/** TODO 4 — Slides 43–47: Connect retrieve -> context -> generation. */
+/** TODO 4 — Slides 43–47: Connect retrieve -> assemble evidence -> generation (ask Qwen) */
 export async function answerQuestion(question: string) {
+  const hits = await retrieve(question);
+  const { text, included } = buildContext(hits);
+  const answer = text ? await generate(question, text) : UNKNOWN;
+  return {
+    question,
+    answer,
+    status: answer.includes(UNKNOWN) ? `no_evidence` : `generated`,
+    retrieved_sources: included.map(h => ({ id: h.id, document: h.document, heading: h.heading, distance: h.distance }))
+  };
   // TODO: retrieve passages, call buildContext, call generate.
   // TODO: return answer, status and source IDs; don't claim they're verified.
-  throw new Error('TODO 4: complete answerQuestion in src/rag.ts');
+  // throw new Error('TODO 4: complete answerQuestion in src/rag.ts');
 }
