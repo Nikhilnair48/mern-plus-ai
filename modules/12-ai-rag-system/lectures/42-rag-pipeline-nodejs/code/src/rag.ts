@@ -1,0 +1,37 @@
+import { readPassages } from './knowledge.ts';
+import { embed, generate, EMBED_MODEL } from './ollama.ts';
+import { savePassages, searchPassages, type Hit } from './database.ts';
+
+export const UNKNOWN = 'The BuildWeek documents do not provide that information.';
+
+/** TODO 1 — Slides 18–26: Convert the 24 passages into stored vectors. */
+export async function indexKnowledge(): Promise<number> {
+  const passages = readPassages();
+  // TODO: embed the passage texts in batches of 8.
+  // TODO: save each passage together with its vector and EMBED_MODEL.
+  // TODO: return the number of passages.
+  throw new Error('TODO 1: complete indexKnowledge in src/rag.ts');
+}
+
+/** TODO 2 — Slides 29–37: Embed a question and search the stored vectors. */
+export async function retrieve(question: string, k = 5): Promise<Hit[]> {
+  if (!question.trim()) throw new Error('Question cannot be empty');
+  // TODO: embed [question] with the SAME model used for the documents.
+  // TODO: pass the vector to searchPassages(vector, k).
+  throw new Error('TODO 2: complete retrieve in src/rag.ts');
+}
+
+/** TODO 3 — Slides 39–42: Add source labels and stay within the context size. */
+export function buildContext(hits: Hit[], maxChars = 7000): { text: string; included: Hit[] } {
+  // TODO: for each hit, build [SOURCE <id>] + text + [END SOURCE].
+  // TODO: include separators in the size budget; skip blocks that do not fit.
+  // TODO: return { text: combinedBlocks, included: passagesActuallyUsed }.
+  throw new Error('TODO 3: complete buildContext in src/rag.ts');
+}
+
+/** TODO 4 — Slides 43–47: Connect retrieve -> context -> generation. */
+export async function answerQuestion(question: string) {
+  // TODO: retrieve passages, call buildContext, call generate.
+  // TODO: return answer, status and source IDs; don't claim they're verified.
+  throw new Error('TODO 4: complete answerQuestion in src/rag.ts');
+}
