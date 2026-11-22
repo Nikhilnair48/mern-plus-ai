@@ -30,9 +30,11 @@ export async function indexKnowledge(): Promise<number> {
 /** TODO 2 — Slides 29–37: Embed a question and search the stored vectors. */
 export async function retrieve(question: string, k = 5): Promise<Hit[]> {
   if (!question.trim()) throw new Error('Question cannot be empty');
+  const [vector] = await embed([question]);
+  return searchPassages(vector, k);
   // TODO: embed [question] with the SAME model used for the documents.
   // TODO: pass the vector to searchPassages(vector, k).
-  throw new Error('TODO 2: complete retrieve in src/rag.ts');
+  // throw new Error('TODO 2: complet//e retrieve in src/rag.ts');
 }
 
 /** TODO 3 — Slides 39–42: Add source labels and stay within the context size. */
