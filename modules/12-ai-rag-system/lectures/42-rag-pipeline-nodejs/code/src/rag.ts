@@ -39,10 +39,26 @@ export async function retrieve(question: string, k = 5): Promise<Hit[]> {
 
 /** TODO 3 — Slides 39–42: Add source labels and stay within the context size. */
 export function buildContext(hits: Hit[], maxChars = 7000): { text: string; included: Hit[] } {
+  const blocks: string[] = [];
+  const included: Hit[] = [];
+  let used = 0;
+  for (const hit of hits) {
+    const block = `[SOURCE] ${hit.id}\n${hit.text}[END SOURCE]`;
+    const separator = blocks.length ? '\n\n' : '';
+
+    if (used + separator.length + block.length > maxChars)
+      continue;
+
+    blocks.push(block);
+    included.push(hit);
+    used += separator.length + block.length;
+  }
+
+  return { text: blocks.join("\n\n"), included };
   // TODO: for each hit, build [SOURCE <id>] + text + [END SOURCE].
   // TODO: include separators in the size budget; skip blocks that do not fit.
   // TODO: return { text: combinedBlocks, included: passagesActuallyUsed }.
-  throw new Error('TODO 3: complete buildContext in src/rag.ts');
+  // throw new Error('TODO 3: complete buildContext in src/rag.ts');
 }
 
 /** TODO 4 — Slides 43–47: Connect retrieve -> context -> generation. */
