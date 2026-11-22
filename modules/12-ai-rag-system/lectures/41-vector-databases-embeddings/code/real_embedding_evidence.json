@@ -1,0 +1,17 @@
+{
+    "model": "onnx-community/all-MiniLM-L6-v2-ONNX",
+    "pooling": "mean",
+    "normalize": true,
+    "inputCount": 5,
+    "dimensions": [
+        5,
+        384
+    ],
+    "inputTexts": [
+        "In Express 5, if a route handler returns a Promise that rejects, does Express automatically forward the error?",
+        "In Express 4, rejected Promises from asynchronous route handlers are not automatically passed to error-handling middleware. Applications must handle and forward these errors.",
+        "In Express 5, route handlers and middleware that return a Promise automatically forward rejections or thrown errors to error handling.",
+        "Errors thrown later inside independent callbacks, such as timers, require appropriate handling and are not automatically covered by a handler's returned Promise.",
+        "Express 5 introduces automatic error forwarding for rejected Promises returned by route handlers, unlike Express 4."
+    ]
+}
