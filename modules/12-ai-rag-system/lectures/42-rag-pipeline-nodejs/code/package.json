@@ -1,0 +1,29 @@
+{
+  "name": "buildweek-rag-lecture42",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "doctor": "tsx src/cli.ts doctor",
+    "passages": "tsx src/cli.ts passages",
+    "embed": "tsx src/cli.ts embed",
+    "index": "tsx src/cli.ts index",
+    "inspect": "tsx src/cli.ts inspect",
+    "serve": "tsx src/server.ts",
+    "check": "tsc --noEmit",
+    "test:offline": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "0.41.0",
+    "express": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.3",
+    "@types/node": "22.16.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}
