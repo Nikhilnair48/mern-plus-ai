@@ -7,10 +7,24 @@ export const UNKNOWN = 'The BuildWeek documents do not provide that information.
 /** TODO 1 — Slides 18–26: Convert the 24 passages into stored vectors. */
 export async function indexKnowledge(): Promise<number> {
   const passages = readPassages();
+  const vectors: number[][] = [];
+  for (let start = 0; start < passages.length; start += 8) {
+    const batch = passages.slice(start, start + 8);
+    vectors.push(...await embed(batch.map(p => p.text)));
+  }
+
+  await savePassages(passages.map((passage, i) => ({
+    ...passage,
+    vector: vectors[i],
+    embedding_model: EMBED_MODEL
+  })));
+
+  return passages.length;
+  
   // TODO: embed the passage texts in batches of 8.
   // TODO: save each passage together with its vector and EMBED_MODEL.
   // TODO: return the number of passages.
-  throw new Error('TODO 1: complete indexKnowledge in src/rag.ts');
+  // throw new Error('TODO 1: complete indexKnowledge in src/rag.ts');
 }
 
 /** TODO 2 — Slides 29–37: Embed a question and search the stored vectors. */
