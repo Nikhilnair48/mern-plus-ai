@@ -21,3 +21,26 @@ export function euclidean(a: readonly number[], b: readonly number[]) {
 
     return Math.hypot(...input);
 }
+
+export function cosine(a: readonly number[], b: readonly number[]) {
+    if (a.length !== b.length) {
+        throw new Error("Dimension mismatch");
+    }
+
+    const dot = a.reduce((sum, x, i) => sum + x * b[i], 0);
+
+    const length = Math.hypot(...a) * Math.hypot(...b);
+
+    // if length === 0 => throw error
+
+    return dot / length;
+}
+
+const rows = documents.map(doc => ({
+    id: doc.id,
+    euclidean: euclidean(query, doc.vector),
+    cosine: cosine(query, doc.vector)
+
+}));
+
+console.log(JSON.stringify(rows));
