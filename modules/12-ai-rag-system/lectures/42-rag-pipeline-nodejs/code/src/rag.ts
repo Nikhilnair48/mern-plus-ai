@@ -20,7 +20,7 @@ export async function indexKnowledge(): Promise<number> {
   })));
 
   return passages.length;
-  
+
   // TODO: embed the passage texts in batches of 8.
   // TODO: save each passage together with its vector and EMBED_MODEL.
   // TODO: return the number of passages.
