@@ -1,0 +1,25 @@
+{
+  "name": "buildweek-assistant-learner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.16.0" },
+  "scripts": {
+    "dev": "vite --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --strictPort",
+    "test:offline": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "axios": "1.21.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8" },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "typescript": "5.8.3",
+    "vite": "8.2.0"
+  }
+}
