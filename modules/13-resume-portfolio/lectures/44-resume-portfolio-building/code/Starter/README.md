@@ -12,7 +12,7 @@ Backend terminal:
 cd backend
 cp .env.example .env
 # Set JWT_SECRET and ADMIN_PASSWORD in .env before seeding.
-npm install
+npm ci
 npm run seed
 npm run dev
 ```
@@ -24,7 +24,7 @@ Frontend terminal:
 ```bash
 cd frontend
 cp .env.example .env
-npm install
+npm ci
 npm run dev
 ```
 
@@ -48,6 +48,6 @@ Set Razorpay Test Mode key ID and key secret in `backend/.env` only, enable auto
 
 ## Verification status
 
-Reconstructed from the saved source, deck and instructor notes. Source syntax and consistency checked; dependency installation, MongoDB execution and a live test transaction have not been verified in the authoring environment. Direct dependencies are pinned; transitive versions still require generated lockfiles. Once lockfiles are available, share the matching frontend and backend lockfiles with the completed reference and use `npm ci`. Use `npm run typecheck` in each project and `npm run build` in the frontend once dependencies are installed.
+Reconstructed from the saved source, deck and instructor notes. Matching backend and frontend lockfiles are included for reproducible installation with `npm ci`. Backend and frontend typechecks and the frontend build have passed. MongoDB execution and a live test transaction have not been verified here.
 
 Checkout compares the cart’s displayed total (in paise) with the current database total before creating a gateway order. If they differ, remove the stale selections and re-add them from the course details. The server always determines the amount. Order creation and verification use a 45-second client timeout; other API requests retain the 10-second default.
